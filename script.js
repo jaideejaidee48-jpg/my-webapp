@@ -1,36 +1,46 @@
-// Dear Closet - Outfit Randomizer
+"use strict";
 
+// ======================================
+// DEAR CLOSET - OUTFIT RANDOMIZER
+// ======================================
+
+// ใช้ Local Storage เก็บข้อมูล
 const STORAGE_KEY = "dearClosetClothes";
 
-let clothes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-// ชุดสำเร็จรูป 15 ลุค จาก Dear Closet
-const presetOutfits = {
+let clothes = loadClothes();
+let selectedPreset = null;
+
+// ======================================
+// 1. ชุดสำเร็จรูป 15 ลุค 5 สไตล์
+// ======================================
+
+const outfitCollection = {
   "เกาหลี": [
     {
       name: "Korean Pink Day",
       items: [
-        ["เสื้อไหมพรมสีชมพู", "เสื้อ", "ชมพู", "🧶"],
-        ["กระโปรงพลีทสีขาว", "กระโปรง", "ขาว", "👗"],
-        ["รองเท้าผ้าใบสีขาว", "รองเท้า", "ขาว", "👟"],
-        ["กระเป๋าสะพายสีครีม", "กระเป๋า", "ครีม", "👜"]
+        ["🧶", "เสื้อไหมพรมสีชมพู", "เสื้อ"],
+        ["👗", "กระโปรงพลีทสีขาว", "กระโปรง"],
+        ["👟", "รองเท้าผ้าใบสีขาว", "รองเท้า"],
+        ["👜", "กระเป๋าสะพายสีครีม", "กระเป๋า"]
       ]
     },
     {
       name: "Sweet Seoul",
       items: [
-        ["เสื้อคาร์ดิแกนสีม่วง", "เสื้อ", "ม่วง", "🧥"],
-        ["กระโปรงยีนส์", "กระโปรง", "ฟ้า", "👗"],
-        ["รองเท้าผ้าใบสีชมพู", "รองเท้า", "ชมพู", "👟"],
-        ["กิ๊บติดผมโบว์", "เครื่องประดับ", "ชมพู", "🎀"]
+        ["🧥", "เสื้อคาร์ดิแกนสีม่วง", "เสื้อ"],
+        ["👗", "กระโปรงยีนส์", "กระโปรง"],
+        ["👟", "รองเท้าผ้าใบสีชมพู", "รองเท้า"],
+        ["🎀", "กิ๊บติดผมโบว์", "เครื่องประดับ"]
       ]
     },
     {
       name: "Korean Cafe",
       items: [
-        ["เสื้อเบลาส์สีครีม", "เสื้อ", "ครีม", "👚"],
-        ["กางเกงขายาวสีเบจ", "กางเกง", "เบจ", "👖"],
-        ["รองเท้าโลฟเฟอร์", "รองเท้า", "น้ำตาล", "👞"],
-        ["กระเป๋าสีน้ำตาล", "กระเป๋า", "น้ำตาล", "👜"]
+        ["👚", "เสื้อเบลาส์สีครีม", "เสื้อ"],
+        ["👖", "กางเกงขายาวสีเบจ", "กางเกง"],
+        ["👞", "รองเท้าโลฟเฟอร์", "รองเท้า"],
+        ["👜", "กระเป๋าสีน้ำตาล", "กระเป๋า"]
       ]
     }
   ],
@@ -39,28 +49,28 @@ const presetOutfits = {
     {
       name: "Clean Girl",
       items: [
-        ["เสื้อยืดสีขาว", "เสื้อ", "ขาว", "👕"],
-        ["กางเกงขายาวสีดำ", "กางเกง", "ดำ", "👖"],
-        ["รองเท้าผ้าใบสีขาว", "รองเท้า", "ขาว", "👟"],
-        ["กระเป๋าสะพายสีดำ", "กระเป๋า", "ดำ", "👜"]
+        ["👕", "เสื้อยืดสีขาว", "เสื้อ"],
+        ["👖", "กางเกงขายาวสีดำ", "กางเกง"],
+        ["👟", "รองเท้าผ้าใบสีขาว", "รองเท้า"],
+        ["👜", "กระเป๋าสีดำ", "กระเป๋า"]
       ]
     },
     {
       name: "Cream Minimal",
       items: [
-        ["เสื้อเชิ้ตสีครีม", "เสื้อ", "ครีม", "👔"],
-        ["กางเกงผ้าสีเบจ", "กางเกง", "เบจ", "👖"],
-        ["รองเท้าแตะสีครีม", "รองเท้า", "ครีม", "🩴"],
-        ["สร้อยคอสีทอง", "เครื่องประดับ", "ทอง", "📿"]
+        ["👔", "เสื้อเชิ้ตสีครีม", "เสื้อ"],
+        ["👖", "กางเกงผ้าสีเบจ", "กางเกง"],
+        ["🩴", "รองเท้าสีครีม", "รองเท้า"],
+        ["📿", "สร้อยคอสีทอง", "เครื่องประดับ"]
       ]
     },
     {
       name: "Simple Weekend",
       items: [
-        ["เสื้อแขนยาวสีเทา", "เสื้อ", "เทา", "👚"],
-        ["กระโปรงยาวสีขาว", "กระโปรง", "ขาว", "👗"],
-        ["รองเท้าผ้าใบสีเทา", "รองเท้า", "เทา", "👟"],
-        ["กระเป๋าผ้าสีขาว", "กระเป๋า", "ขาว", "👜"]
+        ["👚", "เสื้อแขนยาวสีเทา", "เสื้อ"],
+        ["👗", "กระโปรงยาวสีขาว", "กระโปรง"],
+        ["👟", "รองเท้าผ้าใบสีเทา", "รองเท้า"],
+        ["👜", "กระเป๋าผ้าสีขาว", "กระเป๋า"]
       ]
     }
   ],
@@ -69,28 +79,28 @@ const presetOutfits = {
     {
       name: "Lovely Pink",
       items: [
-        ["เสื้อคาร์ดิแกนสีชมพู", "เสื้อ", "ชมพู", "🧶"],
-        ["กระโปรงระบายสีขาว", "กระโปรง", "ขาว", "👗"],
-        ["รองเท้าแมรีเจน", "รองเท้า", "ดำ", "👞"],
-        ["โบว์ติดผมสีชมพู", "เครื่องประดับ", "ชมพู", "🎀"]
+        ["🧶", "เสื้อคาร์ดิแกนสีชมพู", "เสื้อ"],
+        ["👗", "กระโปรงระบายสีขาว", "กระโปรง"],
+        ["👞", "รองเท้าแมรีเจน", "รองเท้า"],
+        ["🎀", "โบว์สีชมพู", "เครื่องประดับ"]
       ]
     },
     {
       name: "Purple Dream",
       items: [
-        ["เสื้อแขนตุ๊กตาสีม่วง", "เสื้อ", "ม่วง", "👚"],
-        ["กระโปรงสีม่วงอ่อน", "กระโปรง", "ม่วง", "👗"],
-        ["รองเท้าสีขาว", "รองเท้า", "ขาว", "👟"],
-        ["กระเป๋ารูปหัวใจ", "กระเป๋า", "ชมพู", "💗"]
+        ["👚", "เสื้อแขนตุ๊กตาสีม่วง", "เสื้อ"],
+        ["👗", "กระโปรงสีม่วงอ่อน", "กระโปรง"],
+        ["👟", "รองเท้าสีขาว", "รองเท้า"],
+        ["💗", "กระเป๋ารูปหัวใจ", "กระเป๋า"]
       ]
     },
     {
       name: "Sweet Ribbon",
       items: [
-        ["เสื้อคอปกสีขาว", "เสื้อ", "ขาว", "👚"],
-        ["กระโปรงลายตารางชมพู", "กระโปรง", "ชมพู", "👗"],
-        ["รองเท้าสีชมพู", "รองเท้า", "ชมพู", "👟"],
-        ["กิ๊บโบว์สีขาว", "เครื่องประดับ", "ขาว", "🎀"]
+        ["👚", "เสื้อคอปกสีขาว", "เสื้อ"],
+        ["👗", "กระโปรงลายตารางชมพู", "กระโปรง"],
+        ["👟", "รองเท้าสีชมพู", "รองเท้า"],
+        ["🎀", "กิ๊บโบว์สีขาว", "เครื่องประดับ"]
       ]
     }
   ],
@@ -99,28 +109,28 @@ const presetOutfits = {
     {
       name: "Vintage Brown",
       items: [
-        ["เสื้อคอปกสีน้ำตาล", "เสื้อ", "น้ำตาล", "👚"],
-        ["กระโปรงยาวสีน้ำตาล", "กระโปรง", "น้ำตาล", "👗"],
-        ["รองเท้าหนังสีน้ำตาล", "รองเท้า", "น้ำตาล", "👞"],
-        ["กระเป๋าหนัง", "กระเป๋า", "น้ำตาล", "👜"]
+        ["👚", "เสื้อคอปกสีน้ำตาล", "เสื้อ"],
+        ["👗", "กระโปรงยาวสีน้ำตาล", "กระโปรง"],
+        ["👞", "รองเท้าหนังสีน้ำตาล", "รองเท้า"],
+        ["👜", "กระเป๋าหนัง", "กระเป๋า"]
       ]
     },
     {
       name: "Retro Girl",
       items: [
-        ["เสื้อแขนพองสีครีม", "เสื้อ", "ครีม", "👚"],
-        ["กางเกงยีนส์เอวสูง", "กางเกง", "ฟ้า", "👖"],
-        ["รองเท้าหนังสีดำ", "รองเท้า", "ดำ", "👞"],
-        ["แว่นตาวินเทจ", "เครื่องประดับ", "ดำ", "🕶️"]
+        ["👚", "เสื้อแขนพองสีครีม", "เสื้อ"],
+        ["👖", "กางเกงยีนส์เอวสูง", "กางเกง"],
+        ["👞", "รองเท้าหนังสีดำ", "รองเท้า"],
+        ["🕶️", "แว่นตาวินเทจ", "เครื่องประดับ"]
       ]
     },
     {
       name: "Flower Vintage",
       items: [
-        ["เดรสลายดอกไม้", "เดรส", "ครีม", "👗"],
-        ["รองเท้าคัทชูสีครีม", "รองเท้า", "ครีม", "👠"],
-        ["กระเป๋าสาน", "กระเป๋า", "น้ำตาล", "👜"],
-        ["กิ๊บดอกไม้", "เครื่องประดับ", "ชมพู", "🌸"]
+        ["👗", "เดรสลายดอกไม้", "เดรส"],
+        ["👠", "รองเท้าคัทชูสีครีม", "รองเท้า"],
+        ["👜", "กระเป๋าสาน", "กระเป๋า"],
+        ["🌸", "กิ๊บดอกไม้", "เครื่องประดับ"]
       ]
     }
   ],
@@ -129,62 +139,96 @@ const presetOutfits = {
     {
       name: "Street Style",
       items: [
-        ["เสื้อโอเวอร์ไซซ์สีดำ", "เสื้อ", "ดำ", "👕"],
-        ["กางเกงคาร์โก้", "กางเกง", "เขียว", "👖"],
-        ["รองเท้าผ้าใบสีดำ", "รองเท้า", "ดำ", "👟"],
-        ["หมวกแก๊ป", "เครื่องประดับ", "ดำ", "🧢"]
+        ["👕", "เสื้อโอเวอร์ไซซ์สีดำ", "เสื้อ"],
+        ["👖", "กางเกงคาร์โก้", "กางเกง"],
+        ["👟", "รองเท้าผ้าใบสีดำ", "รองเท้า"],
+        ["🧢", "หมวกแก๊ป", "เครื่องประดับ"]
       ]
     },
     {
       name: "Cool Denim",
       items: [
-        ["เสื้อยืดสีเทา", "เสื้อ", "เทา", "👕"],
-        ["กางเกงยีนส์", "กางเกง", "ฟ้า", "👖"],
-        ["รองเท้าผ้าใบสีขาว", "รองเท้า", "ขาว", "👟"],
-        ["กระเป๋าสะพายสีดำ", "กระเป๋า", "ดำ", "👜"]
+        ["👕", "เสื้อยืดสีเทา", "เสื้อ"],
+        ["👖", "กางเกงยีนส์", "กางเกง"],
+        ["👟", "รองเท้าผ้าใบสีขาว", "รองเท้า"],
+        ["👜", "กระเป๋าสะพายสีดำ", "กระเป๋า"]
       ]
     },
     {
       name: "Black Mood",
       items: [
-        ["เสื้อเชิ้ตสีดำ", "เสื้อ", "ดำ", "👔"],
-        ["กางเกงขายาวสีดำ", "กางเกง", "ดำ", "👖"],
-        ["รองเท้าบูทสีดำ", "รองเท้า", "ดำ", "👢"],
-        ["สร้อยคอสีเงิน", "เครื่องประดับ", "เงิน", "📿"]
+        ["👔", "เสื้อเชิ้ตสีดำ", "เสื้อ"],
+        ["👖", "กางเกงขายาวสีดำ", "กางเกง"],
+        ["👢", "รองเท้าบูทสีดำ", "รองเท้า"],
+        ["📿", "สร้อยคอสีเงิน", "เครื่องประดับ"]
       ]
     }
   ]
 };
-// บันทึกข้อมูลลงใน Local Storage
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(clothes));
-  updateAllPages();
+
+// ======================================
+// 2. โหลดและบันทึกข้อมูล
+// ======================================
+
+function loadClothes() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("อ่านข้อมูลไม่สำเร็จ:", error);
+    return [];
+  }
 }
 
-// เปลี่ยนหน้าเว็บไซต์
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clothes));
+    updateAllPages();
+  } catch (error) {
+    alert("ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบพื้นที่จัดเก็บ");
+    console.error(error);
+  }
+}
+
+// ======================================
+// 3. เปลี่ยนหน้าเว็บไซต์
+// ======================================
+
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById(pageId).classList.add("active");
+  const target = document.getElementById(pageId);
+
+  if (!target) {
+    console.error("ไม่พบหน้า:", pageId);
+    return;
+  }
+
+  target.classList.add("active");
 
   document.querySelectorAll(".nav-link").forEach(button => {
     button.classList.remove("active");
   });
 
-  const buttons = document.querySelectorAll(".nav-link");
   const pageNames = ["home", "closet", "random", "favorites"];
   const index = pageNames.indexOf(pageId);
+  const buttons = document.querySelectorAll(".nav-link");
 
-  if (index >= 0) buttons[index].classList.add("active");
+  if (index >= 0 && buttons[index]) {
+    buttons[index].classList.add("active");
+  }
 
   updateAllPages();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// เพิ่มเสื้อผ้า
-document.getElementById("clothesForm").addEventListener("submit", function(event) {
+// ======================================
+// 4. เพิ่มเสื้อผ้า
+// ======================================
+
+function addClothes(event) {
   event.preventDefault();
 
   const name = document.getElementById("clothesName").value.trim();
@@ -198,127 +242,347 @@ document.getElementById("clothesForm").addEventListener("submit", function(event
     return;
   }
 
-  const newClothes = {
+  const newItem = {
     id: Date.now(),
     name,
     type,
     color: color || "ไม่ระบุสี",
-    style,
+    style: style || "ทุกสไตล์",
     image,
     favorite: false
   };
 
-  clothes.push(newClothes);
+  clothes.push(newItem);
   saveData();
 
-  this.reset();
-  alert("เพิ่มเสื้อผ้าสำเร็จแล้ว ♡");
-});
-// สุ่มชุดตามสไตล์
-function randomOutfit() {
-  let currentRandomOutfit = [];
+  document.getElementById("clothesForm").reset();
+
+  alert("เพิ่มเสื้อผ้าสำเร็จแล้ว 💗");
+}
+
+// ======================================
+// 5. สร้างการ์ดเสื้อผ้า
+// ======================================
+
+function createClothingCard(item) {
+  const card = document.createElement("article");
+  card.className = "clothing-card";
+
+  const imageArea = document.createElement("div");
+  imageArea.className = "clothing-image";
+
+  if (item.image) {
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.name;
+
+    img.onerror = function () {
+      imageArea.innerHTML = '<span class="placeholder">👗</span>';
+    };
+
+    imageArea.appendChild(img);
+  } else {
+    imageArea.innerHTML = '<span class="placeholder">👗</span>';
+  }
+
+  const info = document.createElement("div");
+  info.className = "card-info";
+
+  const title = document.createElement("h3");
+  title.textContent = item.name;
+
+  const description = document.createElement("p");
+  description.textContent = `${item.type} · ${item.color}`;
+
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = item.style;
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const favoriteButton = document.createElement("button");
+  favoriteButton.textContent = item.favorite ? "♥ ถูกใจแล้ว" : "♡ ถูกใจ";
+
+  favoriteButton.addEventListener("click", () => {
+    toggleFavorite(item.id);
+  });
+
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "delete-btn";
+  deleteButton.textContent = "ลบ";
+
+  deleteButton.addEventListener("click", () => {
+    deleteClothes(item.id);
+  });
+
+  actions.append(favoriteButton, deleteButton);
+  info.append(title, description, tag, actions);
+  card.append(imageArea, info);
+
+  return card;
+}
+
+// ======================================
+// 6. แสดงรายการเสื้อผ้า
+// ======================================
+
+function renderClothes(list, containerId) {
+  const container = document.getElementById(containerId);
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  if (list.length === 0) {
+    container.innerHTML =
+      '<div class="empty-message">🎀 ยังไม่มีเสื้อผ้าในรายการนี้</div>';
+    return;
+  }
+
+  list.forEach(item => {
+    container.appendChild(createClothingCard(item));
+  });
+}
+
+// ======================================
+// 7. ค้นหาและกรองเสื้อผ้า
+// ======================================
+
+function filterClothes() {
+  const searchInput = document.getElementById("searchInput");
+  const filterType = document.getElementById("filterType");
+
+  if (!searchInput || !filterType) return;
+
+  const keyword = searchInput.value.toLowerCase().trim();
+  const type = filterType.value;
+
+  const result = clothes.filter(item => {
+    const text = [
+      item.name,
+      item.type,
+      item.color,
+      item.style
+    ].join(" ").toLowerCase();
+
+    return text.includes(keyword) &&
+      (!type || item.type === type);
+  });
+
+  renderClothes(result, "closetClothes");
+}
+
+// ======================================
+// 8. ระบบรายการโปรด
+// ======================================
+
+function toggleFavorite(id) {
+  const item = clothes.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.favorite = !item.favorite;
+  saveData();
+}
+
+// ======================================
+// 9. ลบเสื้อผ้า
+// ======================================
+
+function deleteClothes(id) {
+  const confirmed = confirm("ต้องการลบเสื้อผ้าชิ้นนี้ใช่ไหม?");
+
+  if (!confirmed) return;
+
+  clothes = clothes.filter(item => item.id !== id);
+  saveData();
+}
+
+// ======================================
+// 10. ระบบสุ่มชุดสำเร็จรูป
+// ======================================
 
 function randomOutfit() {
-  const selectedStyle = document.getElementById("randomStyle").value;
+  const styleSelect = document.getElementById("randomStyle");
+  const result = document.getElementById("randomResult");
 
-  let availableOutfits = [];
+  if (!styleSelect || !result) {
+    console.error("ไม่พบส่วนสุ่มชุดใน HTML");
+    return;
+  }
 
-  if (selectedStyle === "ทุกสไตล์") {
-    Object.keys(presetOutfits).forEach(style => {
-      presetOutfits[style].forEach(outfit => {
-        availableOutfits.push({
+  const style = styleSelect.value;
+  let outfits = [];
+
+  if (style === "ทุกสไตล์") {
+    Object.keys(outfitCollection).forEach(key => {
+      outfitCollection[key].forEach(outfit => {
+        outfits.push({
           ...outfit,
-          style: style
+          style: key
         });
       });
     });
-  } else {
-    availableOutfits = presetOutfits[selectedStyle].map(outfit => ({
+  } else if (outfitCollection[style]) {
+    outfits = outfitCollection[style].map(outfit => ({
       ...outfit,
-      style: selectedStyle
+      style
     }));
   }
 
-  // สุ่มเลือกชุดหนึ่งชุด
-  const randomIndex = Math.floor(Math.random() * availableOutfits.length);
-  const selectedOutfit = availableOutfits[randomIndex];
+  if (outfits.length === 0) {
+    result.innerHTML = "<h2>ไม่พบชุดที่เลือก</h2>";
+    return;
+  }
 
-  // แปลงเป็นข้อมูลเสื้อผ้า
-  currentRandomOutfit = selectedOutfit.items.map((item, index) => ({
-    id: Date.now() + index,
-    name: item[0],
-    type: item[1],
-    color: item[2],
-    emoji: item[3],
-    style: selectedOutfit.style,
-    image: "",
-    favorite: false
-  }));
-
-  const result = document.getElementById("randomResult");
+  const randomIndex = Math.floor(Math.random() * outfits.length);
+  selectedPreset = outfits[randomIndex];
 
   result.innerHTML = `
-    <div class="empty-illustration">🎀</div>
-    <span class="eyebrow">${selectedOutfit.style.toUpperCase()} STYLE</span>
-    <h2>${selectedOutfit.name}</h2>
-    <p>ลุคที่เข้ากันสำหรับวันนี้ ♡</p>
+    <div class="empty-illustration">💗</div>
+    <span class="eyebrow">${selectedPreset.style}</span>
+    <h2>${selectedPreset.name}</h2>
+    <p>ลุคที่ Dear Closet เลือกให้คุณ ♡</p>
+
     <div class="random-items" id="randomItems"></div>
-    <button class="primary-btn" onclick="saveRandomOutfit()">
-      ♡ บันทึกชุดนี้
+
+    <button type="button" class="primary-btn" id="savePresetButton">
+      ♡ บันทึกชุดโปรด
     </button>
-    <button class="outline-btn" onclick="randomOutfit()">
-      สุ่มชุดใหม่ ↻
+
+    <button type="button" class="outline-btn" id="againButton">
+      🔄 สุ่มชุดใหม่
     </button>
   `;
 
-  const container = document.getElementById("randomItems");
+  const itemContainer = document.getElementById("randomItems");
 
-  currentRandomOutfit.forEach(item => {
+  selectedPreset.items.forEach(item => {
     const card = document.createElement("div");
     card.className = "random-item";
 
     const picture = document.createElement("div");
     picture.className = "placeholder";
-    picture.textContent = item.emoji;
+    picture.textContent = item[0];
 
     const details = document.createElement("div");
-    details.textContent = `${item.name} · ${item.type}`;
+    details.textContent = `${item[1]} · ${item[2]}`;
 
     card.append(picture, details);
-    container.appendChild(card);
+    itemContainer.appendChild(card);
   });
+
+  document.getElementById("savePresetButton")
+    .addEventListener("click", saveRandomOutfit);
+
+  document.getElementById("againButton")
+    .addEventListener("click", randomOutfit);
 }
 
-// บันทึกชุดสำเร็จรูปลงรายการโปรด
-function saveRandomOutfit() {
-  if (currentRandomOutfit.length === 0) return;
+// ======================================
+// 11. บันทึกชุดสุ่มลงรายการโปรด
+// ======================================
 
-  currentRandomOutfit.forEach(item => {
-    const alreadySaved = clothes.some(saved =>
-      saved.name === item.name &&
-      saved.style === item.style &&
-      saved.type === item.type
+function saveRandomOutfit() {
+  if (!selectedPreset) {
+    alert("กรุณาสุ่มชุดก่อนนะคะ");
+    return;
+  }
+
+  selectedPreset.items.forEach((item, index) => {
+    const existing = clothes.find(saved =>
+      saved.name === item[1] &&
+      saved.type === item[2] &&
+      saved.style === selectedPreset.style
     );
 
-    if (!alreadySaved) {
+    if (existing) {
+      existing.favorite = true;
+    } else {
       clothes.push({
-        ...item,
+        id: Date.now() + index,
+        name: item[1],
+        type: item[2],
+        color: "ไม่ระบุ",
+        style: selectedPreset.style,
+        image: "",
         favorite: true
       });
-    } else {
-      const saved = clothes.find(saved =>
-        saved.name === item.name &&
-        saved.style === item.style &&
-        saved.type === item.type
-      );
-
-      saved.favorite = true;
     }
   });
 
   saveData();
   alert("บันทึกชุดโปรดเรียบร้อยแล้ว 💗");
 }
+
+// ======================================
+// 12. อัปเดตทุกหน้า
+// ======================================
+
+function updateAllPages() {
+  renderClothes(clothes, "closetClothes");
+
+  const favorites = clothes.filter(item => item.favorite);
+  renderClothes(favorites, "favoriteClothes");
+
+  renderClothes(
+    [...clothes].reverse().slice(0, 4),
+    "homeClothes"
+  );
+
+  const totalClothes = document.getElementById("totalClothes");
+  const totalFavorites = document.getElementById("totalFavorites");
+
+  if (totalClothes) {
+    totalClothes.textContent = clothes.length;
+  }
+
+  if (totalFavorites) {
+    totalFavorites.textContent = favorites.length;
+  }
+
+  const searchInput = document.getElementById("searchInput");
+
+  if (searchInput && searchInput.value) {
+    filterClothes();
+  }
 }
-// เริ่มต้นเว็บไซต์
-updateAllPages();
+
+// ======================================
+// 13. เริ่มต้นเว็บไซต์และเชื่อมปุ่ม
+// ======================================
+
+function initializeWebsite() {
+  const clothesForm = document.getElementById("clothesForm");
+
+  if (clothesForm) {
+    clothesForm.addEventListener("submit", addClothes);
+  }
+
+  const searchInput = document.getElementById("searchInput");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", filterClothes);
+  }
+
+  const filterType = document.getElementById("filterType");
+
+  if (filterType) {
+    filterType.addEventListener("change", filterClothes);
+  }
+
+  const randomButton = document.getElementById("randomButton");
+
+  if (randomButton) {
+    randomButton.addEventListener("click", randomOutfit);
+  }
+
+  updateAllPages();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeWebsite);
+} else {
+  initializeWebsite();
+}
