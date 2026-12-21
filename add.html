@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มเสื้อผ้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">🎀 Outfit Randomizer</a>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="add.html">เพิ่มเสื้อผ้า</a>
+        <a href="random.html">สุ่มชุด</a>
+        <a href="favorites.html">ชุดโปรด ♡</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+
+    <h1>เพิ่มเสื้อผ้าของฉัน 👚</h1>
+
+    <form id="clothingForm" class="panel form-grid">
+
+        <label>ชื่อเสื้อผ้า
+            <input id="clothingName" type="text"
+            placeholder="เช่น เสื้อสีชมพู" required>
+        </label>
+
+        <label>ประเภทเสื้อผ้า
+            <select id="clothingType" required>
+                <option value="">เลือกประเภท</option>
+                <option value="เสื้อ">เสื้อ</option>
+                <option value="กางเกง">กางเกง</option>
+                <option value="กระโปรง">กระโปรง</option>
+                <option value="รองเท้า">รองเท้า</option>
+                <option value="กระเป๋า">กระเป๋า</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+            </select>
+        </label>
+
+        <label>สีเสื้อผ้า
+            <input id="clothingColor" type="text"
+            placeholder="เช่น สีขาว">
+        </label>
+
+        <label>สไตล์
+            <select id="clothingStyle">
+                <option value="น่ารัก">น่ารัก</option>
+                <option value="เท่">เท่</option>
+                <option value="มินิมอล">มินิมอล</option>
+                <option value="สายเกา">สายเกา</option>
+                <option value="ทุกสไตล์">ทุกสไตล์</option>
+            </select>
+        </label>
+
+        <label class="full">เลือกรูปภาพ
+            <input id="clothingImage" type="file"
+            accept="image/*">
+        </label>
+
+        <button class="btn full" type="submit">
+            บันทึกเสื้อผ้า ♡
+        </button>
+
+        <p id="formMessage"></p>
+
+    </form>
+
+    <section class="section">
+        <h2>เสื้อผ้าที่เพิ่มแล้ว</h2>
+        <input id="searchClothes" type="search"
+        placeholder="ค้นหาเสื้อผ้า...">
+        <div id="clothesList" class="clothes-grid"></div>
+    </section>
+
+</main>
+
+<footer>Made with ♡ | Outfit Randomizer</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

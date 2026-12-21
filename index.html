@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dear Closet | Outfit Randomizer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <span class="logo-icon">♡</span>
+      Dear Closet
+      <small>YOUR LITTLE FASHION WORLD</small>
+    </a>
+
+    <nav>
+      <button class="nav-link active" onclick="showPage('home')">หน้าแรก</button>
+      <button class="nav-link" onclick="showPage('closet')">ตู้เสื้อผ้าของฉัน</button>
+      <button class="nav-link" onclick="showPage('random')">สุ่มชุด</button>
+      <button class="nav-link" onclick="showPage('favorites')">ชุดโปรด ♡</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">✦ YOUR STYLE, YOUR STORY ✦</span>
+          <h1>วันนี้แต่งตัว<br><span>สไตล์ไหนดีนะ?</span></h1>
+          <p>สนุกกับการแต่งตัวในแบบของคุณ<br>ค้นหาลุคใหม่ ๆ ได้ทุกวันกับ Dear Closet</p>
+          <button class="primary-btn" onclick="showPage('random')">
+            สุ่มชุดของฉัน <span>→</span>
+          </button>
+        </div>
+        <div class="hero-art">
+          <div class="hero-circle"></div>
+          <div class="hero-emoji">🎀</div>
+          <span class="floating f1">♡</span>
+          <span class="floating f2">✦</span>
+          <span class="floating f3">✿</span>
+          <div class="hero-note">Lovely outfit<br>Lovely day!</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MY LITTLE WARDROBE</span>
+          <h2>ตู้เสื้อผ้าของฉัน</h2>
+          <p>ทุกไอเทมที่คุณชื่นชอบ รวมไว้ในที่เดียว</p>
+        </div>
+        <button class="outline-btn" onclick="showPage('closet')">ดูทั้งหมด →</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>👚</span>
+          <div><strong id="totalClothes">0</strong><small>ไอเทมทั้งหมด</small></div>
+        </div>
+        <div class="stat-card">
+          <span>💗</span>
+          <div><strong id="totalFavorites">0</strong><small>รายการโปรด</small></div>
+        </div>
+        <div class="stat-card">
+          <span>✨</span>
+          <div><strong>∞</strong><small>ลุคที่สร้างได้</small></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NEW IN YOUR CLOSET</span>
+          <h2>ไอเทมล่าสุด</h2>
+        </div>
+      </div>
+      <div id="homeClothes" class="clothes-grid"></div>
+    </section>
+
+    <!-- CLOSET -->
+    <section id="closet" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">MY FASHION COLLECTION</span>
+        <h1>ตู้เสื้อผ้าของฉัน <span>♡</span></h1>
+        <p>เพิ่มไอเทมที่ชอบ แล้วมาสนุกกับการแต่งตัวกัน</p>
+      </div>
+
+      <div class="content-panel">
+        <h2>＋ เพิ่มเสื้อผ้าใหม่</h2>
+        <form id="clothesForm">
+          <div class="form-grid">
+            <label>ชื่อเสื้อผ้า
+              <input id="clothesName" type="text" placeholder="เช่น เสื้อไหมพรมสีชมพู" required>
+            </label>
+            <label>ประเภท
+              <select id="clothesType" required>
+                <option value="">เลือกประเภท</option>
+                <option value="เสื้อ">เสื้อ</option>
+                <option value="กางเกง">กางเกง</option>
+                <option value="กระโปรง">กระโปรง</option>
+                <option value="เดรส">เดรส</option>
+                <option value="รองเท้า">รองเท้า</option>
+                <option value="กระเป๋า">กระเป๋า</option>
+                <option value="เครื่องประดับ">เครื่องประดับ</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </label>
+            <label>สี
+              <input id="clothesColor" type="text" placeholder="เช่น ชมพู, ขาว, ดำ">
+            </label>
+            <label>สไตล์
+              <select id="clothesStyle">
+                <option value="ทุกสไตล์">ทุกสไตล์</option>
+                <option value="เกาหลี">เกาหลี</option>
+                <option value="มินิมอล">มินิมอล</option>
+                <option value="น่ารัก">น่ารัก</option>
+                <option value="วินเทจ">วินเทจ</option>
+                <option value="เท่">เท่</option>
+              </select>
+            </label>
+            <label class="full-width">ลิงก์รูปภาพ (ถ้ามี)
+              <input id="clothesImage" type="url" placeholder="https://example.com/image.jpg">
+            </label>
+          </div>
+          <button class="primary-btn" type="submit">บันทึกเสื้อผ้า ♡</button>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="⌕ ค้นหาเสื้อผ้าของคุณ...">
+        <select id="filterType">
+          <option value="">ทุกประเภท</option>
+          <option value="เสื้อ">เสื้อ</option>
+          <option value="กางเกง">กางเกง</option>
+          <option value="กระโปรง">กระโปรง</option>
+          <option value="เดรส">เดรส</option>
+          <option value="รองเท้า">รองเท้า</option>
+          <option value="กระเป๋า">กระเป๋า</option>
+          <option value="เครื่องประดับ">เครื่องประดับ</option>
+          <option value="อื่น ๆ">อื่น ๆ</option>
+        </select>
+      </div>
+
+      <div id="closetClothes" class="clothes-grid"></div>
+    </section>
+
+    <!-- RANDOM -->
+    <section id="random" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">LET'S FIND YOUR LOOK</span>
+        <h1>วันนี้ใส่ชุดไหนดี? <span>✦</span></h1>
+        <p>ให้ Dear Closet ช่วยเลือกชุดน่ารัก ๆ ให้คุณ</p>
+      </div>
+
+      <div class="random-panel">
+        <div class="random-controls">
+          <label>เลือกสไตล์ที่ต้องการ
+            <select id="randomStyle">
+              <option value="ทุกสไตล์">ทุกสไตล์</option>
+              <option value="เกาหลี">เกาหลี</option>
+              <option value="มินิมอล">มินิมอล</option>
+              <option value="น่ารัก">น่ารัก</option>
+              <option value="วินเทจ">วินเทจ</option>
+              <option value="เท่">เท่</option>
+            </select>
+          </label>
+          <button class="primary-btn" onclick="randomOutfit()">สุ่มชุดเลย! ✨</button>
+        </div>
+
+        <div id="randomResult" class="random-result">
+          <div class="empty-illustration">🎀</div>
+          <h2>พร้อมค้นหาลุคใหม่หรือยัง?</h2>
+          <p>กดปุ่มสุ่มชุดเพื่อค้นหาสไตล์ที่ใช่สำหรับคุณ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">YOUR LOVELY PICKS</span>
+        <h1>ชุดและไอเทมโปรด <span>♡</span></h1>
+        <p>รวมสิ่งที่คุณชื่นชอบไว้ในคอลเลกชันเดียว</p>
+      </div>
+      <div id="favoriteClothes" class="clothes-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">Dear Closet ♡</div>
+    <p>Dress up your day with a little happiness.</p>
+    <small>© 2026 Dear Closet | Outfit Randomizer</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

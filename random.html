@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุ่มชุดเสื้อผ้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">🎀 Outfit Randomizer</a>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="add.html">เพิ่มเสื้อผ้า</a>
+        <a href="random.html">สุ่มชุด</a>
+        <a href="favorites.html">ชุดโปรด ♡</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+
+    <h1>วันนี้แต่งตัวสไตล์ไหนดี? ✨</h1>
+    <p>เลือกสไตล์ที่ชอบแล้วกดสุ่มชุดได้เลย</p>
+
+    <section class="panel">
+
+        <label>เลือกสไตล์การแต่งตัว
+            <select id="randomStyle">
+                <option value="ทุกสไตล์">ทุกสไตล์</option>
+                <option value="น่ารัก">🎀 น่ารัก</option>
+                <option value="เท่">🕶️ เท่</option>
+                <option value="มินิมอล">🌷 มินิมอล</option>
+                <option value="สายเกา">⭐ สายเกา</option>
+            </select>
+        </label>
+
+        <button id="randomButton" class="btn wide">
+            สุ่มชุดเลย! ♡
+        </button>
+
+        <div id="randomResult" class="result-box">
+            <p>ชุดที่สุ่มได้จะแสดงตรงนี้</p>
+        </div>
+
+        <p id="randomMessage"></p>
+
+    </section>
+
+</main>
+
+<footer>Made with ♡ | Outfit Randomizer</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
